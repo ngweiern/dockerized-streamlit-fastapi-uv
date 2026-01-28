@@ -1,0 +1,6 @@
+FROM ghcr.io/astral-sh/uv:python3.11-bookworm
+
+WORKDIR /app
+COPY backend/ .
+RUN uv sync --native-tls --allow-insecure-host github.com --allow-insecure-host pypi.org --allow-insecure-host files.pythonhosted.org
+CMD ["uv", "run", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
